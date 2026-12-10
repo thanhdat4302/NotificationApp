@@ -95,4 +95,4 @@ namespace NotificationApp.Controllers
             return View(model);
         }
     }
-}
+} 
