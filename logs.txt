@@ -1,0 +1,1 @@
+[10.12.2026 22:34:37] Канал: email | Получатель: test@test.com | Ошибка: Syntax error, command unrecognized. The server response was: 

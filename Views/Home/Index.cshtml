@@ -1,0 +1,37 @@
+﻿@model NotificationApp.Models.NotificationModel
+
+@{
+    ViewData["Title"] = "Отправка уведомлений";
+}
+
+<h2>Система отправки уведомлений</h2>
+
+@if (ViewBag.Result != null)
+{
+    <div class="alert alert-info">@ViewBag.Result</div>
+}
+
+<form asp-action="Index" method="post" enctype="multipart/form-data">
+    <div class="form-group mb-3">
+        <label>Канал связи:</label><br />
+        <input type="radio" asp-for="Channel" value="email" checked /> Электронная почта (Email)
+        <input type="radio" asp-for="Channel" value="telegram" /> Telegram
+    </div>
+    <div class="form-group mb-3">
+        <label>Адрес получателя (Email или Telegram Chat ID):</label>
+        <input asp-for="Recipient" class="form-control" required placeholder="Введите адрес..." />
+    </div>
+    <div class="form-group mb-3">
+        <label>Тема сообщения (для Email):</label>
+        <input asp-for="Subject" class="form-control" placeholder="Введите тему..." />
+    </div>
+    <div class="form-group mb-3">
+        <label>Текст сообщения:</label>
+        <textarea asp-for="Message" class="form-control" rows="4" required placeholder="Введите текст уведомления..."></textarea>
+    </div>
+    <div class="form-group mb-3">
+        <label>Прикрепить файл:</label>
+        <input asp-for="Attachment" type="file" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Отправить уведомление</button>
+</form>
