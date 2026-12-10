@@ -10,4 +10,4 @@ namespace NotificationApp.Models
         public string Message { get; set; }
         public IFormFile Attachment { get; set; } // Файл
     }
-}
+} 
